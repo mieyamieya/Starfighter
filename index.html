@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRENCH RUN Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="ui-layer">
+        <div id="hud">
+            <div id="health-bar-container">
+                <div id="health-label">SHIELD</div>
+                <div id="health-bar"><div id="health-fill"></div></div>
+            </div>
+            <div id="weapon-status">
+                <div id="laser-status">LASER: READY</div>
+                <div id="wave-gun-status">WAVE GUN: 3/3</div>
+            </div>
+            <div id="perspective-hint">Press [V] to Switch View</div>
+        </div>
+        
+        <div id="message-container"></div>
+        
+        <div id="start-screen">
+            <h1>TRENCH RUN</h1>
+            <p>Press [SPACE] to Start</p>
+            <div class="controls-hint">
+                [WASD] Move | [J] Laser | [K] Bomb | [L] WAVE GUN
+            </div>
+        </div>
+
+        <div id="animation-overlay" class="hidden">
+            <div id="animation-content">
+                <!-- Special move animation will be here -->
+                <div class="flash"></div>
+                <div class="tech-lines"></div>
+                <div class="text-alert">WAVE GUN ACTIVATED</div>
+            </div>
+        </div>
+    </div>
+    
+    <canvas id="game-canvas"></canvas>
+    
+    <script type="module" src="game.js"></script>
+</body>
+</html>
